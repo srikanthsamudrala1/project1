@@ -1,0 +1,122 @@
+<div class="register-container">
+  <div class="header">
+    <a routerLink="/drivers" class="btn btn-outline">← Back to Drivers</a>
+  </div>
+
+  <div class="register-card">
+    <h1>Register New Driver</h1>
+
+    @if (success()) {
+      <div class="success-message">
+        ✅ Driver registered successfully! Redirecting to drivers list...
+      </div>
+    } @else {
+      <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" class="registration-form">
+        @if (error()) {
+          <div class="error-message">{{ error() }}</div>
+        }
+
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            class="form-control"
+            [class.error]="isFieldInvalid('name')"
+            placeholder="Enter full name"
+          />
+          @if (isFieldInvalid('name')) {
+            <div class="field-error">{{ getFieldError('name') }}</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            class="form-control"
+            [class.error]="isFieldInvalid('email')"
+            placeholder="Enter email address"
+          />
+          @if (isFieldInvalid('email')) {
+            <div class="field-error">{{ getFieldError('email') }}</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input
+            type="tel"
+            id="phone"
+            formControlName="phone"
+            class="form-control"
+            [class.error]="isFieldInvalid('phone')"
+            placeholder="Enter phone number"
+          />
+          @if (isFieldInvalid('phone')) {
+            <div class="field-error">{{ getFieldError('phone') }}</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="licenseNumber">License Number *</label>
+          <input
+            type="text"
+            id="licenseNumber"
+            formControlName="licenseNumber"
+            class="form-control"
+            [class.error]="isFieldInvalid('licenseNumber')"
+            placeholder="Enter license number"
+          />
+          @if (isFieldInvalid('licenseNumber')) {
+            <div class="field-error">{{ getFieldError('licenseNumber') }}</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleType">Vehicle Type *</label>
+          <select
+            id="vehicleType"
+            formControlName="vehicleType"
+            class="form-control"
+            [class.error]="isFieldInvalid('vehicleType')"
+          >
+            <option value="">Select vehicle type</option>
+            @for (type of vehicleTypes; track type) {
+              <option [value]="type">{{ type }}</option>
+            }
+          </select>
+          @if (isFieldInvalid('vehicleType')) {
+            <div class="field-error">{{ getFieldError('vehicleType') }}</div>
+          }
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="loading() || registrationForm.invalid"
+          >
+            @if (loading()) {
+              Registering...
+            } @else {
+              Register Driver
+            }
+          </button>
+          
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="resetForm()"
+            [disabled]="loading()"
+          >
+            Reset Form
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</div>

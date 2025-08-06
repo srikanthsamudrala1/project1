@@ -1,0 +1,14 @@
+{
+  "name": "driver-app-proxy",
+  "version": "1.0.0",
+  "description": "Proxy server for driver app API calls",
+  "main": "proxy-server.js",
+  "scripts": {
+    "start": "node proxy-server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.0",
+    "cors": "^2.8.5",
+    "http-proxy-middleware": "^2.0.0"
+  }
+}

@@ -1,0 +1,81 @@
+<div class="home-container">
+  <div class="welcome-section">
+    <h1>Driver Management Dashboard</h1>
+    <p>Welcome to your comprehensive driver management system</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card total">
+      <div class="stat-number">{{ stats.totalDrivers }}</div>
+      <div class="stat-label">Total Drivers</div>
+      <div class="stat-icon">👥</div>
+    </div>
+    
+    <div class="stat-card active">
+      <div class="stat-number">{{ stats.activeDrivers }}</div>
+      <div class="stat-label">Active Drivers</div>
+      <div class="stat-icon">✅</div>
+    </div>
+    
+    <div class="stat-card pending">
+      <div class="stat-number">{{ stats.pendingDrivers }}</div>
+      <div class="stat-label">Pending Approval</div>
+      <div class="stat-icon">⏳</div>
+    </div>
+    
+    <div class="stat-card inactive">
+      <div class="stat-number">{{ stats.inactiveDrivers }}</div>
+      <div class="stat-label">Inactive Drivers</div>
+      <div class="stat-icon">❌</div>
+    </div>
+  </div>
+
+  <div class="actions-section">
+    <h2>Quick Actions</h2>
+    <div class="action-buttons">
+      <a routerLink="/drivers" class="action-btn primary">
+        <span class="btn-icon">📋</span>
+        <span class="btn-text">View All Drivers</span>
+      </a>
+      
+      <a routerLink="/register" class="action-btn secondary">
+        <span class="btn-icon">➕</span>
+        <span class="btn-text">Register New Driver</span>
+      </a>
+      
+      <button class="action-btn tertiary" (click)="refreshStats()">
+        <span class="btn-icon">🔄</span>
+        <span class="btn-text">Refresh Data</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="recent-activity">
+    <h2>Recent Activity</h2>
+    <div class="activity-list">
+      <div class="activity-item">
+        <div class="activity-icon">👤</div>
+        <div class="activity-content">
+          <p><strong>New driver registered:</strong> John Doe</p>
+          <span class="activity-time">2 hours ago</span>
+        </div>
+      </div>
+      
+      <div class="activity-item">
+        <div class="activity-icon">✅</div>
+        <div class="activity-content">
+          <p><strong>Driver approved:</strong> Jane Smith</p>
+          <span class="activity-time">5 hours ago</span>
+        </div>
+      </div>
+      
+      <div class="activity-item">
+        <div class="activity-icon">📝</div>
+        <div class="activity-content">
+          <p><strong>Driver updated:</strong> Mike Johnson</p>
+          <span class="activity-time">1 day ago</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,85 @@
+<div class="driver-list-container">
+  <div class="header">
+    <h1>Driver Management</h1>
+    <a routerLink="/register" class="btn btn-primary">Register New Driver</a>
+  </div>
+
+  <div class="search-container">
+    <input 
+      type="text" 
+      placeholder="Search drivers by name, ID, or email..." 
+      class="search-input"
+      [(ngModel)]="searchTerm"
+      (input)="searchDrivers()"
+    />
+  </div>
+
+  @if (loading()) {
+    <div class="loading">Loading drivers...</div>
+  }
+
+  @if (error()) {
+    <div class="error">{{ error() }}</div>
+  }
+
+  @if (!loading() && !error() && paginatedDrivers.length > 0) {
+    <div class="drivers-grid">
+      @for (driver of paginatedDrivers; track driver.id) {
+        <div class="driver-card">
+          <div class="driver-info">
+            <h3>{{ driver.name }}</h3>
+            <p><strong>ID:</strong> {{ driver.id }}</p>
+            <p><strong>Email:</strong> {{ driver.email }}</p>
+            <p><strong>Phone:</strong> {{ driver.phone }}</p>
+            <p><strong>License:</strong> {{ driver.licenseNumber }}</p>
+            <p><strong>Vehicle:</strong> {{ driver.vehicleType }}</p>
+            <span class="status" [class]="'status-' + driver.status.toLowerCase()">
+              {{ driver.status }}
+            </span>
+          </div>
+          <div class="driver-actions">
+            <a [routerLink]="['/drivers', driver.id]" class="btn btn-secondary">View Details</a>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (totalPages > 1) {
+      <div class="pagination">
+        <button 
+          class="btn btn-outline" 
+          [disabled]="currentPage() === 1"
+          (click)="previousPage()"
+        >
+          Previous
+        </button>
+        
+        @for (page of [].constructor(totalPages); track $index) {
+          <button 
+            class="btn"
+            [class.btn-primary]="currentPage() === $index + 1"
+            [class.btn-outline]="currentPage() !== $index + 1"
+            (click)="goToPage($index + 1)"
+          >
+            {{ $index + 1 }}
+          </button>
+        }
+        
+        <button 
+          class="btn btn-outline" 
+          [disabled]="currentPage() === totalPages"
+          (click)="nextPage()"
+        >
+          Next
+        </button>
+      </div>
+    }
+  }
+
+  @if (!loading() && !error() && paginatedDrivers.length === 0) {
+    <div class="no-drivers">
+      <p>No drivers found.</p>
+      <a routerLink="/register" class="btn btn-primary">Register First Driver</a>
+    </div>
+  }
+</div>
